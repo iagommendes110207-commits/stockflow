@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFlow - Gerenciamento de Estoque</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-boxes-stacked"></i>
+                </div>
+                <div class="brand">
+                    <h1>StockFlow</h1>
+                    <span class="tagline">Gerenciamento de Estoque</span>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <button class="nav-item active" onclick="showSection('fornecedores')">
+                    <i class="fas fa-truck"></i>
+                    <span>Fornecedores</span>
+                </button>
+                <button class="nav-item" onclick="showSection('produtos')">
+                    <i class="fas fa-box"></i>
+                    <span>Produtos</span>
+                </button>
+                <button class="nav-item" onclick="showSection('associacao')">
+                    <i class="fas fa-link"></i>
+                    <span>Associações</span>
+                </button>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-login" onclick="showSection('login')">
+                    <i class="fas fa-user"></i>
+                    <span>Login</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Seção de Fornecedores -->
+        <section id="fornecedores" class="content-section active">
+            <div class="section-header">
+                <div class="section-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Cadastro de Fornecedor</h2>
+                    <p>Adicione novos fornecedores ao seu sistema</p>
+                </div>
+            </div>
+            <form id="form-fornecedor" class="modern-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="forn-nome">
+                            <i class="fas fa-building"></i>
+                            Nome da Empresa
+                        </label>
+                        <input type="text" id="forn-nome" name="nome_empresa" placeholder="Digite o nome da empresa" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="forn-cnpj">
+                            <i class="fas fa-file-invoice"></i>
+                            CNPJ
+                        </label>
+                        <input type="text" id="forn-cnpj" name="cnpj" placeholder="00.000.000/0000-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="forn-endereco">
+                            <i class="fas fa-location-dot"></i>
+                            Endereço
+                        </label>
+                        <input type="text" id="forn-endereco" name="endereco" placeholder="Digite o endereço completo" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="forn-tel">
+                            <i class="fas fa-phone"></i>
+                            Telefone
+                        </label>
+                        <input type="text" id="forn-tel" name="telefone" placeholder="(00) 00000-0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="forn-email">
+                            <i class="fas fa-envelope"></i>
+                            E-mail
+                        </label>
+                        <input type="email" id="forn-email" name="email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="forn-contato">
+                            <i class="fas fa-user"></i>
+                            Contato Principal
+                        </label>
+                        <input type="text" id="forn-contato" name="contato_principal" placeholder="Nome do contato" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-plus"></i>
+                    Cadastrar Fornecedor
+                </button>
+            </form>
+            <div id="msg-fornecedor"></div>
+        </section>
+
+        <!-- Seção de Produtos -->
+        <section id="produtos" class="content-section">
+            <div class="section-header">
+                <div class="section-icon products">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Cadastro de Produto</h2>
+                    <p>Adicione novos produtos ao seu inventário</p>
+                </div>
+            </div>
+            <form id="form-produto" class="modern-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="prod-nome">
+                            <i class="fas fa-tag"></i>
+                            Nome do Produto
+                        </label>
+                        <input type="text" id="prod-nome" name="nome" placeholder="Digite o nome do produto" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-barcode">
+                            <i class="fas fa-barcode"></i>
+                            Código de Barras
+                        </label>
+                        <input type="text" id="prod-barcode" name="barcode" placeholder="Código único do produto" required>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="prod-desc">
+                            <i class="fas fa-align-left"></i>
+                            Descrição
+                        </label>
+                        <textarea id="prod-desc" name="desc" placeholder="Descrição detalhada do produto" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-qtd">
+                            <i class="fas fa-warehouse"></i>
+                            Quantidade em Estoque
+                        </label>
+                        <input type="number" id="prod-qtd" name="qtd" placeholder="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-categoria">
+                            <i class="fas fa-tags"></i>
+                            Categoria
+                        </label>
+                        <select id="prod-categoria" name="categoria" onchange="toggleOutraCategoria()">
+                            <option value="">Selecione uma categoria</option>
+                            <option value="Eletrônicos">Eletrônicos</option>
+                            <option value="Alimentos">Alimentos</option>
+                            <option value="Vestuário">Vestuário</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-outra-cat">
+                            <i class="fas fa-pen"></i>
+                            Nova Categoria
+                        </label>
+                        <input type="text" id="prod-outra-cat" name="outra_categoria" placeholder="Digite a categoria" style="display:none;">
+                    </div>
+                    <div class="form-group">
+                        <label for="prod-validade">
+                            <i class="fas fa-calendar"></i>
+                            Data de Validade
+                        </label>
+                        <input type="date" id="prod-validade" name="validade">
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-plus"></i>
+                    Cadastrar Produto
+                </button>
+            </form>
+            <div id="msg-produto"></div>
+        </section>
+
+        <!-- Seção de Associação -->
+        <section id="associacao" class="content-section">
+            <div class="section-header">
+                <div class="section-icon associations">
+                    <i class="fas fa-link"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Associar Fornecedor ao Produto</h2>
+                    <p>Crie vínculos entre fornecedores e produtos</p>
+                </div>
+            </div>
+            <div class="association-panel">
+                <div class="association-cards">
+                    <div class="assoc-card">
+                        <div class="card-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <select id="select-produto" class="modern-select">
+                            <option value="">Selecione um Produto</option>
+                        </select>
+                    </div>
+                    <div class="connector">
+                        <i class="fas fa-arrow-right"></i>
+                    </div>
+                    <div class="assoc-card">
+                        <div class="card-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <select id="select-fornecedor" class="modern-select">
+                            <option value="">Selecione um Fornecedor</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="associar()" class="btn-associate">
+                    <i class="fas fa-link"></i>
+                    Criar Associação
+                </button>
+            </div>
+            <div id="msg-assoc"></div>
+
+            <div class="links-section">
+                <h3>
+                    <i class="fas fa-list"></i>
+                    Vínculos Atuais
+                </h3>
+                <ul id="lista-associacoes" class="associations-list"></ul>
+            </div>
+        </section>
+
+        <!-- Seção de Login -->
+        <section id="login" class="content-section">
+            <div class="login-container">
+                <div class="login-header">
+                    <div class="login-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <h2>Bem-vindo de Volta</h2>
+                    <p>Entre com suas credenciais para continuar</p>
+                </div>
+                <form id="form-login" class="login-form">
+                    <div class="form-group">
+                        <label for="login-usuario">
+                            <i class="fas fa-user"></i>
+                            Usuário
+                        </label>
+                        <input type="text" id="login-usuario" name="usuario" placeholder="Digite seu usuário" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-senha">
+                            <i class="fas fa-lock"></i>
+                            Senha
+                        </label>
+                        <input type="password" id="login-senha" name="senha" placeholder="Digite sua senha" required>
+                    </div>
+                    <button type="submit" class="btn-login-submit">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entrar
+                    </button>
+                </form>
+                <div id="msg-login"></div>
+            </div>
+        </section>
+
+        <!-- Seção Painel Admin -->
+        <section id="admin-panel" class="content-section">
+            <div class="section-header">
+                <div class="section-icon admin">
+                    <i class="fas fa-shield-halved"></i>
+                </div>
+                <div class="section-title">
+                    <h2>Painel Admin - Banco de Dados</h2>
+                    <p>Gerencie o sistema completo</p>
+                </div>
+            </div>
+            <div class="admin-grid">
+                <button class="admin-card" onclick="showSection('criar-admin')">
+                    <div class="admin-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <span>Criar Conta Admin</span>
+                </button>
+                <button class="admin-card" onclick="showGerenciarAdmins()">
+                    <div class="admin-icon">
+                        <i class="fas fa-users-gear"></i>
+                    </div>
+                    <span>Gerenciar Administradores</span>
+                </button>
+                <button class="admin-card" onclick="showFornecedoresAdmin()">
+                    <div class="admin-icon">
+                        <i class="fas fa-truck-loading"></i>
+                    </div>
+                    <span>Gerenciar Fornecedores</span>
+                </button>
+                <button class="admin-card" onclick="showProdutosAdmin()">
+                    <div class="admin-icon">
+                        <i class="fas fa-boxes-packing"></i>
+                    </div>
+                    <span>Gerenciar Produtos</span>
+                </button>
+            </div>
+            <div id="msg-admin"></div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 StockFlow. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+        <!-- Seção Lista Fornecedores Admin -->
+        <section id="lista-fornecedores-admin" style="display:none;">
+            <h2>Gerenciar Fornecedores</h2>
+            <div id="lista-fornecedores-container"></div>
+            <button onclick="showSection('admin-panel')">← Voltar ao Painel</button>
+        </section>
+
+        <!-- Seção Lista Produtos Admin -->
+        <section id="lista-produtos-admin" style="display:none;">
+            <h2>Gerenciar Produtos</h2>
+            <div id="lista-produtos-container"></div>
+            <button onclick="showSection('admin-panel')">← Voltar ao Painel</button>
+        </section>
+
+        <!-- Seção Gerenciar Admins -->
+        <section id="gerenciar-admins" style="display:none;">
+            <h2>Gerenciar Administradores</h2>
+            <div id="lista-admins-container"></div>
+            <button onclick="showSection('admin-panel')">← Voltar ao Painel</button>
+        </section>
+
+        <!-- Seção Criar Admin -->
+        <section id="criar-admin" style="display:none;">
+            <h2>Criar Conta Admin</h2>
+            <form id="form-criar-admin">
+                <input type="text" id="novo-admin-usuario" name="usuario" placeholder="Novo Usuário" required>
+                <input type="password" id="novo-admin-senha" name="senha" placeholder="Nova Senha" required>
+                <button type="submit">Criar Admin</button>
+            </form>
+            <div id="msg-criar-admin"></div>
+            <button onclick="showSection('admin-panel')">← Voltar ao Painel</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

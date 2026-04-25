@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Fornecedor {
+  id                Int                 @id @default(autoincrement())
+  nome_empresa      String
+  cnpj              String              @unique
+  endereco          String
+  telefone          String
+  email             String
+  contato_principal String
+  produtos          ProdutoFornecedor[]
+}
+
+model Produto {
+  id             Int                 @id @default(autoincrement())
+  nome           String
+  codigo_barras  String              @unique
+  descricao      String
+  quantidade     Int                 @default(0)
+  categoria      String
+  data_validade  DateTime?
+  imagem_url     String?
+  fornecedores   ProdutoFornecedor[]
+}
+
+model ProdutoFornecedor {
+  id            Int        @id @default(autoincrement())
+  produto       Produto    @relation(fields: [produto_id], references: [id])
+  produto_id    Int
+  fornecedor    Fornecedor @relation(fields: [fornecedor_id], references: [id])
+  fornecedor_id Int
+
+  @@unique([produto_id, fornecedor_id])
+}
